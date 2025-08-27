@@ -1,11 +1,12 @@
-import { LambdaIntegration, RestApi } from "aws-cdk-lib/aws-apigateway";
+import { AuthorizationType, LambdaIntegration, Resource, TokenAuthorizer } from "aws-cdk-lib/aws-apigateway";
 import { Runtime } from "aws-cdk-lib/aws-lambda";
 import { NodejsFunction } from "aws-cdk-lib/aws-lambda-nodejs";
 import { Construct } from "constructs";
 import { join } from "path";
 
 interface CountryApiProps {
-  api: RestApi;
+  api: Resource;
+  authorizer: TokenAuthorizer;
 }
 
 const countryLambdasPath = join(__dirname, "..", "lambdas", "country");
@@ -34,13 +35,19 @@ export class CountryApi extends Construct {
       environment: commonEnv,
     });
 
-    const country = props.api.root.addResource("country");
+    const country = props.api.addResource("country");
 
     // GET - Country List
-    country.addMethod("GET", new LambdaIntegration(getCountryListFn));
+    country.addMethod("GET", new LambdaIntegration(getCountryListFn), {
+      authorizer: props.authorizer,
+      authorizationType: AuthorizationType.CUSTOM,
+    });
 
     // GET - Country by ID
     const countryById = country.addResource("{id}");
-    countryById.addMethod("GET", new LambdaIntegration(getCountryFn));
+    countryById.addMethod("GET", new LambdaIntegration(getCountryFn), {
+      authorizer: props.authorizer,
+      authorizationType: AuthorizationType.CUSTOM,
+    });
   }
 }

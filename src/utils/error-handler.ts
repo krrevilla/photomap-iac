@@ -5,6 +5,7 @@ export enum ErrorName {
   DUPLICATE_RESOURCE = 'DUPLICATE_RESOURCE',
   INTERNAL_SERVER_ERROR = 'INTERNAL_SERVER_ERROR',
   ACCESS_FORBIDDEN = 'ACCESS_FORBIDDEN',
+  UNAUTHORIZED = 'UNAUTHORIZED'
 }
 
 const errorCode: Record<ErrorName, string> = {
@@ -14,6 +15,7 @@ const errorCode: Record<ErrorName, string> = {
   [ErrorName.INVALID_REQUEST]: 'E0004',
   [ErrorName.DUPLICATE_RESOURCE]: 'E0005',
   [ErrorName.ACCESS_FORBIDDEN]: 'E0006',
+  [ErrorName.UNAUTHORIZED]: 'E0007',
 };
 
 type MultiValidationError = {
