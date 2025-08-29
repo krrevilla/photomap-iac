@@ -1,7 +1,7 @@
-import { APIGatewayProxyEvent, APIGatewayProxyResult, Context } from "aws-lambda";
+import { APIGatewayProxyResult } from "aws-lambda";
 import { getCountryList } from "../../src/domain/country";
 
-async function handler(event: APIGatewayProxyEvent, context: Context) {
+async function handler() {
     const countries = await getCountryList();
 
     const response: APIGatewayProxyResult = {

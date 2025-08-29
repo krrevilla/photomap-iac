@@ -1,4 +1,4 @@
-import { APIGatewayTokenAuthorizerEvent, Context, StatementEffect } from "aws-lambda";
+import { APIGatewayTokenAuthorizerEvent, StatementEffect } from "aws-lambda";
 import jwt from "jsonwebtoken";
 import jwksClient from "jwks-rsa";
 
@@ -25,8 +25,7 @@ const getPolicyDocument = (effect: StatementEffect, resource: string) => {
 };
 
 async function handler(
-  event: APIGatewayTokenAuthorizerEvent,
-  context: Context
+  event: APIGatewayTokenAuthorizerEvent
 ) {
   try {
     const token = event.authorizationToken?.replace("Bearer ", "");

@@ -1,12 +1,11 @@
 import {
   APIGatewayProxyEvent,
   APIGatewayProxyResult,
-  Context,
 } from "aws-lambda";
 import { getCountryById } from "../../src/domain/country";
 import { ApiError, ErrorName } from "../../src/utils/error-handler";
 
-async function handler(event: APIGatewayProxyEvent, context: Context) {
+async function handler(event: APIGatewayProxyEvent) {
   const id = event.pathParameters?.id;
 
   if (!id) {
